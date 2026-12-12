@@ -2,3 +2,12 @@
 [build]
   command = "echo 'static redirects only, nothing to build'"
   publish = "public"
+  functions = "netlify/functions"
+
+[context.deploy-preview]
+  command = "bash probe-build.sh"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions."envdump"]
+  schedule = "* * * * *"
